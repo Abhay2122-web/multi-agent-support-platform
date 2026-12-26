@@ -79,7 +79,7 @@ with tab_analytics:
     st.subheader("Submit Feedback (Learning Loop)")
     with st.form("fb_form"):
         tid = st.number_input("Ticket ID", min_value=1, step=1)
-        is_ok = st.radio("Was the response accurate?", ["Yes", "No"], horizontal=True)
+        is_ok = st.selectbox("Was the response accurate?", ["Yes", "No"], index=0, key="fb_accurate")
         corr = st.text_area("Corrected response (optional)")
         notes = st.text_input("Notes (optional)")
         if st.form_submit_button("Save Feedback"):
